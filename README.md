@@ -66,9 +66,22 @@ node ~/.openclaw/tools/token-counter/report.js --tools 5
 |--------|---------|
 | **Turn New** | Fresh tokens generated this exchange (user input + assistant output) |
 | **Turn Context** | Cached context being carried (system prompt + files + history) |
+| **Context Window Input** | Total tokens sent to LLM this turn (new + cached) |
+| **Context Window %** | How full the model's context window is (prevents degradation) |
 | **Session New** | Total unique tokens created this session |
 | **Session Total Processed** | Everything the LLM read, including re-reading context each turn |
 | **Cache Re-reads** | Cumulative context re-reads (grows with conversation length) |
+
+### Context Window Indicators
+
+| Emoji | Status | Action |
+|-------|--------|--------|
+| 🟢 | < 50% used | Healthy - no action needed |
+| 🟡 | 50-74% used | Caution - consider summarizing old context |
+| 🟠 | 75-89% used | Warning - context degradation may occur |
+| 🔴 | ≥ 90% used | Critical - start new session or reduce context |
+
+The progress bar `[███████░░░]` visually shows context window utilization.
 
 ## How It Works
 
